@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raymond Buchanon | TSU CS 2030</title>
+
+    <!-- Icons: Font Awesome & DevIcons for tech-specific logos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Inter:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --tsu-blue: #00539f;
+            --ai-purple: #8b5cf6;
+            --html-orange: #e34c26;
+            --js-yellow: #f7df1e;
+            --mc-green: #578a34;
+            /* Minecraft Green */
+            --google-blue: #4285F4;
+            --success: #4ade80;
+            --dark-bg: #020617;
+            --card-bg: #0f172a;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #f1f5f9;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            scroll-behavior: smooth;
+        }
+
+        /* Internship Status Badge */
+        .status-badge {
+            background: rgba(74, 222, 128, 0.1);
+            color: var(--success);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border: 1px solid var(--success);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 25px;
+            animation: fadeIn 1s ease;
+        }
+
+        .pulse {
+            width: 10px;
+            height: 10px;
+            background: var(--success);
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 10px var(--success);
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        /* Hero Section */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 83, 159, 0.25) 0%, var(--dark-bg) 80%);
+            padding: 0 20px;
+        }
+
+        header h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(3rem, 10vw, 5rem);
+            margin: 0;
+            letter-spacing: -2px;
+        }
+
+        header h1 span {
+            color: var(--tsu-blue);
+        }
+
+        header p.subtitle {
+            font-size: 1.4rem;
+            color: #94a3b8;
+            margin-top: 10px;
+        }
+
+        /* Skill Pills */
+        .skill-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .skill-pill {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px 20px;
+            border-radius: 12px;
+            border: 1px solid #1e293b;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .skill-pill:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--tsu-blue);
+        }
+
+        .skill-pill i {
+            font-size: 1.2rem;
+        }
+
+        .skill-pill .fa-html5 {
+            color: var(--html-orange);
+        }
+
+        .skill-pill .fa-js {
+            color: var(--js-yellow);
+        }
+
+        .skill-pill .devicon-minecraft-plain {
+            color: var(--mc-green);
+        }
+
+        .skill-pill .fa-brain {
+            color: var(--ai-purple);
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 12%;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 50px;
+        }
+
+        .section-title span {
+            color: var(--tsu-blue);
+        }
+
+        /* Experience Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #1e293b;
+            transition: all 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--tsu-blue);
+        }
+
+        .card i {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-family: 'Space Grotesk';
+            font-size: 1.5rem;
+        }
+
+        /* AI Section Background */
+        .ai-banner {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            border: 1px solid var(--ai-purple);
+            padding: 40px;
+            border-radius: 24px;
+            margin-top: 50px;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 14px 25px;
+            border-radius: 10px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-blue {
+            background: var(--tsu-blue);
+            color: white;
+        }
+
+        .btn-outline {
+            border: 1px solid #334155;
+            color: white;
+        }
+
+        .btn-github:hover {
+            background: #24292e;
+            border-color: #fff;
+        }
+
+        .btn-google:hover {
+            background: white;
+            color: #4285F4;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Footer / Contact */
+        footer {
+            text-align: center;
+            padding: 80px 20px;
+            background: #010409;
+            border-top: 1px solid #1e293b;
+        }
+
+        .email-btn {
+            font-size: 1.5rem;
+            color: var(--tsu-blue);
+            text-decoration: none;
+            font-weight: 700;
+            display: block;
+            margin-top: 20px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="status-badge">
+            <span class="pulse"></span> Open for Internships
+        </div>
+        <h1>Raymond <span>Buchanon</span></h1>
+        <p class="subtitle">Computer Science | Tennessee State University | Class of 2030</p>
+
+        <div class="skill-container">
+            <div class="skill-pill"><i class="fab fa-js"></i> JavaScript</div>
+            <div class="skill-pill"><i class="fab fa-html5"></i> HTML5</div>
+            <div class="skill-pill"><i class="devicon-minecraft-plain"></i> Video Game Modding</div>
+            <div class="skill-pill"><i class="fas fa-brain"></i> AI Research</div>
+        </div>
+
+        <div class="btn-group">
+            <a href="mailto:rjbuchanon4@yahoo.com" class="btn btn-blue">
+                <i class="fas fa-envelope"></i> Contact Me
+            </a>
+            <a href="https://github.com/raybuchanon2" target="_blank" class="btn btn-outline btn-github">
+                <i class="fab fa-github"></i> GitHub
+            </a>
+            <a href="https://g.dev/ilyraymond" target="_blank" class="btn btn-outline btn-google">
+                <i class="fab fa-google"></i> Google Dev Profile
+            </a>
+        </div>
+    </header>
+
+    <section id="expertise">
+        <h2 class="section-title">Technical <span>Portfolio</span></h2>
+        <div class="grid">
+            <!-- Game Dev Card -->
+            <div class="card">
+                <i class="devicon-minecraft-plain" style="color: var(--mc-green);"></i>
+                <h3>Video Game Modding</h3>
+                <p>Specializing in behavior pack logic and custom game mechanics. Applying algorithmic thinking to
+                    modify and enhance existing game engines using Bedrock and Java frameworks.</p>
+            </div>
+
+            <!-- Web Dev Card -->
+            <div class="card">
+                <i class="fas fa-code-branch" style="color: var(--tsu-blue);"></i>
+                <h3>Core Languages</h3>
+                <p>Building functional web architectures using <strong>HTML5</strong> for structure and
+                    <strong>JavaScript</strong> for complex interactivity and logic.
+                </p>
+            </div>
+        </div>
+
+        <!-- AI Section -->
+        <div class="ai-banner">
+            <h3 style="color: var(--ai-purple); margin-top: 0;"><i class="fas fa-microchip"></i> Future Frontier: AI
+                Development</h3>
+            <p>I am exploring the potential of Artificial Intelligence to automate complex systems and create smarter
+                virtual environments. I am particularly interested in how AI can be integrated into game development and
+                data analysis.</p>
+            <p style="font-weight: 600; font-size: 0.9rem; color: #94a3b8;">Focus: Agentic AI, Machine Learning
+                Foundations, Google Cloud AI Badges.</p>
+        </div>
+    </section>
+
+    <footer>
+        <h2 style="font-family: 'Space Grotesk';">Ready to work.</h2>
+        <p>I am looking for internship opportunities to grow as a Software Engineer.</p>
+        <a href="mailto:rjbuchanon4@yahoo.com" class="email-btn">rjbuchanon4@yahoo.com</a>
+
+        <div style="margin-top: 60px; opacity: 0.5; font-size: 0.8rem;">
+            <p>Tennessee State University | "Think. Work. Serve."</p>
+            <p>&copy; 2026 - 2030 Raymond Buchanon</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
